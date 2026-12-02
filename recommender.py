@@ -95,6 +95,14 @@ class MovieRecommender:
 
     def get_filter_options(self):
         """获取筛选选项"""
+        if self.df.empty:
+            return {
+                'years': [],
+                'languages': [],
+                'genres': [],
+                'companies': []
+            }
+
         options = {
             'years': sorted(self.df['release_year'].unique().tolist()),
             'languages': sorted(self.df['original_language'].unique().tolist()),

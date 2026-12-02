@@ -5,6 +5,5 @@ scikit-learn==0.24.2
 werkzeug==2.0.1
 cryptography==3.4.7
 waitress==2.0.0
-select2==4.1.0
 numpy==1.21.2
 scipy==1.7.1
