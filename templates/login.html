@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}登录 - 电影推荐系统{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="logo">
+        <i class="fas fa-film fa-3x mb-3"></i>
+        <h2>电影推荐系统</h2>
+        <p class="text-muted">请输入您的凭证继续</p>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-danger alert-dismissible fade show">
+        {{ error }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="mb-3">
+            <label for="username" class="form-label">
+                <i class="fas fa-user me-1"></i>用户名
+            </label>
+            <input type="text" class="form-control" id="username" name="username" required>
+        </div>
+        <div class="mb-4">
+            <label for="password" class="form-label">
+                <i class="fas fa-lock me-1"></i>密码
+            </label>
+            <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2">
+            <i class="fas fa-sign-in-alt me-1"></i>登录
+        </button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.login-container {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(67, 97, 238, 0.1);
+}
+
+.login-container .logo {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.login-container .logo i {
+    color: var(--primary-color);
+}
+
+.login-container .logo h2 {
+    font-weight: 700;
+    margin: 10px 0 5px;
+}
+
+.login-container .logo p {
+    font-size: 0.9rem;
+}
+</style>
+{% endblock %}

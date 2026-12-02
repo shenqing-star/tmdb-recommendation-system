@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}电影推荐系统{% endblock %}
+
+{% block content %}
+<div class="filter-card">
+    <h3 class="filter-title">
+        <i class="fas fa-filter me-2"></i>电影筛选
+    </h3>
+    <form id="filter-form" method="POST" action="/recommend">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label for="year" class="form-label">
+                    <i class="far fa-calendar-alt me-1"></i>上映年份
+                </label>
+                <select class="form-select select2" id="year" name="year">
+                    <option value="">不限</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="language" class="form-label">
+                    <i class="fas fa-language me-1"></i>原始语言
+                </label>
+                <select class="form-select select2" id="language" name="language">
+                    <option value="">不限</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="duration" class="form-label">
+                    <i class="far fa-clock me-1"></i>片长区间
+                </label>
+                <select class="form-select" id="duration" name="duration">
+                    <option value="">不限</option>
+                    <option value="<1小时"><1小时</option>
+                    <option value="1-1.5小时">1-1.5小时</option>
+                    <option value="1.5-2小时">1.5-2小时</option>
+                    <option value="2-3小时">2-3小时</option>
+                    <option value=">3小时">>3小时</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="genres" class="form-label">
+                    <i class="fas fa-theater-masks me-1"></i>电影类型
+                </label>
+                <select class="form-select select2-multiple" id="genres" name="genres" multiple="multiple">
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="company" class="form-label">
+                    <i class="fas fa-building me-1"></i>制作公司
+                </label>
+                <select class="form-select select2" id="company" name="company">
+                    <option value="">不限</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="min_rating" class="form-label">
+                    <i class="fas fa-star me-1"></i>最低评分 (0-10)
+                </label>
+                <input type="number" class="form-control" id="min_rating" name="min_rating" min="0" max="10" step="0.1">
+            </div>
+            <div class="col-12 mt-2">
+                <button type="submit" class="btn btn-primary px-4 py-2">
+                    <i class="fas fa-search me-2"></i>获取推荐
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/script.js"></script>
+{% endblock %}
